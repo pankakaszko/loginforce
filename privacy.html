@@ -26,7 +26,7 @@
 <body>
 <main>
   <h1>Loginforce for Salesforce: Privacy Policy</h1>
-  <p class="meta">Last updated: 28 September 2026 (rev. 2) · Applies to version 0.7.2 and later</p>
+  <p class="meta">Last updated: 11 December 2026 (rev. 3) · Applies to version 0.7.2 and later</p>
 
   <p>Loginforce for Salesforce is a browser extension for people who work in many Salesforce orgs. It stores your org logins, logs you in, lets an administrator log in as another user of an org, and colours each org so you can tell them apart. This policy explains what the extension handles, where it keeps it, and what it never does.</p>
 
@@ -47,8 +47,8 @@
   <p>Nothing is synced to other devices by the extension. Uninstalling the extension deletes all of the above.</p>
 
   <h2>Salesforce session cookies</h2>
-  <p>The extension reads the Salesforce session cookie of the org open in your current tab. It uses it only to make requests to that same org on your behalf, as described below, and never stores it.</p>
-  <p>When you choose <em>Log in as → Incognito</em>, the extension copies that org's cookies from your normal browser profile into your browser's own incognito session, so the incognito tab can open as the chosen user. The copy stays inside your browser and ends when the incognito window closes. While such a tab is open, the extension blocks Salesforce's logout page in that tab only, so logging out there cannot end your own session in your normal tabs; it closes that tab instead.</p>
+  <p>The extension reads the Salesforce session cookie of the org open in your current tab. It uses it only to make requests to that same org on your behalf, as described below, and never keeps it in its own storage.</p>
+  <p>When you choose <em>Log in as → Incognito</em>, the extension copies that org's cookies from your normal browser profile into your browser's own incognito session, so the incognito tab can open as the chosen user. The copy stays inside your browser and ends when that tab logs out, when you go back to your own user, or when you close all incognito windows. While such a tab is open, the extension blocks Salesforce's logout page in that tab only, so logging out there cannot end your own session in your normal tabs; it closes that tab instead.</p>
 
   <h2>Network requests</h2>
   <p>The extension talks only to Salesforce, and only to the org or login page you are working with:</p>
