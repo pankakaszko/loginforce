@@ -26,7 +26,7 @@
 <body>
 <main>
   <h1>Loginforce for Salesforce: Privacy Policy</h1>
-  <p class="meta">Last updated: 11 December 2026 (rev. 3) · Applies to version 0.7.2 and later</p>
+  <p class="meta">Last updated: 22 December 2026 (rev. 4) · Applies to version 0.8.5 and later</p>
 
   <p>Loginforce for Salesforce is a browser extension for people who work in many Salesforce orgs. It stores your org logins, logs you in, lets an administrator log in as another user of an org, and colours each org so you can tell them apart. This policy explains what the extension handles, where it keeps it, and what it never does.</p>
 
@@ -36,8 +36,9 @@
   <table>
     <thead><tr><th>Data</th><th>Where it is kept</th><th>Why</th></tr></thead>
     <tbody>
-      <tr><td>Org list: name you gave each org, username, login address, colour</td><td>Your browser's extension storage on this device</td><td>To show your orgs and log you in</td></tr>
+      <tr><td>Org list: name you gave each org, username, login address, start page, colour</td><td>Your browser's extension storage on this device</td><td>To show your orgs and log you in</td></tr>
       <tr><td>Saved Salesforce passwords</td><td>Your browser, encrypted (AES-GCM). The encryption key is itself encrypted with your master password (PBKDF2-SHA256, 600,000 iterations) and is never stored in readable form.</td><td>To fill the Salesforce login page for you</td></tr>
+      <tr><td>Authenticator keys you choose to save (the key of a one-time password authenticator connected to your Salesforce user)</td><td>Your browser, encrypted exactly like saved passwords</td><td>To type Salesforce's verification code for you when you log in. Only the 6-digit code is ever entered on the Salesforce page; the key itself is never sent anywhere.</td></tr>
       <tr><td>Your master password</td><td>Never stored. It is used only to unlock the encrypted key, and the unlocked state ends when the browser closes or after the idle time you choose.</td><td>To protect saved passwords</td></tr>
       <tr><td>Short-lived session state: which tab is logging in, which user a tab was switched to, login results</td><td>Your browser's session storage, cleared when the browser closes</td><td>To show the right org and user on each tab</td></tr>
       <tr><td>The last five users you logged in as in each org: their Salesforce user id, username and name</td><td>Your browser's extension storage on this device</td><td>To offer them again in the Log in as panel</td></tr>
@@ -63,10 +64,10 @@
   <p>When you search for a user to log in as, the extension asks your org for matching users' names, usernames, roles and profiles, which your Salesforce permissions already let you see. Search results are shown in the panel and are not stored. When you log in as a user, that user's id, username and name are kept in the list of your last five for that org, on this device only.</p>
 
   <h2>Import and export</h2>
-  <p>Importing an ORGanizer backup or an Loginforce export reads the file you choose, on your device. Exporting writes a file you choose to save, encrypted with an export password you set. The extension never uploads either file anywhere.</p>
+  <p>Importing an ORGanizer backup, a backup from Salesforce Logins by Synebo, or a Loginforce export reads the file you choose, or the text you paste into the import page, on your device. Exporting writes a file you choose to save, encrypted with an export password you set. The extension never uploads any of these anywhere.</p>
 
   <h2>Clipboard</h2>
-  <p>The extension writes to your clipboard only when you click "Copy username" or "Copy password".</p>
+  <p>The extension writes to your clipboard only when you click a copy button: "Copy username", "Copy password", or "Copy list" (the list of logins an import left out). A Synebo backup on your clipboard reaches the import page only when you paste it there.</p>
 
   <h2>What the extension never does</h2>
   <ul>
@@ -77,7 +78,7 @@
   </ul>
 
   <h2>Your control</h2>
-  <p>You can edit or remove any saved org and password at any time, lock the extension, turn off the login celebration, and export or delete your data by uninstalling the extension.</p>
+  <p>You can edit or remove any saved org, password and authenticator key at any time, lock the extension, turn off the login celebration, and export or delete your data by uninstalling the extension.</p>
 
   <h2>Changes</h2>
   <p>If this policy changes, the new version will be published at this address with a new date.</p>
