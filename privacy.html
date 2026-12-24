@@ -26,11 +26,11 @@
 <body>
 <main>
   <h1>Loginforce for Salesforce: Privacy Policy</h1>
-  <p class="meta">Last updated: 22 December 2026 (rev. 4) · Applies to version 0.8.5 and later</p>
+  <p class="meta">Last updated: 24 December 2026 (rev. 5) · Applies to version 0.9.0 and later</p>
 
-  <p>Loginforce for Salesforce is a browser extension for people who work in many Salesforce orgs. It stores your org logins, logs you in, lets an administrator log in as another user of an org, and colours each org so you can tell them apart. This policy explains what the extension handles, where it keeps it, and what it never does.</p>
+  <p>Loginforce for Salesforce is a browser extension for people who work in many Salesforce orgs. It stores your org logins, logs you in, lets an administrator log in as another user of an org, and colours each org so you can tell them apart. If you save an authenticator key, it types Salesforce's authenticator code for you in logins you start from it, and it can offer to save a login you make by hand on Salesforce's login page. This policy explains what the extension handles, where it keeps it, and what it never does.</p>
 
-  <p><strong>In short:</strong> everything stays in your own browser. The extension has no server, sends nothing to its author or to any third party, and contains no analytics, advertising or tracking. The only network requests it makes go to the Salesforce org you are working in.</p>
+  <p><strong>In short:</strong> everything stays in your own browser. The extension has no server, sends nothing to its author or to any third party, and contains no analytics, advertising or tracking. The only network requests it makes go to the Salesforce org you are working in. It reads the username and password you send on Salesforce's login page, only to offer to save them.</p>
 
   <h2>What the extension stores, and where</h2>
   <table>
@@ -38,24 +38,40 @@
     <tbody>
       <tr><td>Org list: name you gave each org, username, login address, start page, colour</td><td>Your browser's extension storage on this device</td><td>To show your orgs and log you in</td></tr>
       <tr><td>Saved Salesforce passwords</td><td>Your browser, encrypted (AES-GCM). The encryption key is itself encrypted with your master password (PBKDF2-SHA256, 600,000 iterations) and is never stored in readable form.</td><td>To fill the Salesforce login page for you</td></tr>
-      <tr><td>Authenticator keys you choose to save (the key of a one-time password authenticator connected to your Salesforce user)</td><td>Your browser, encrypted exactly like saved passwords</td><td>To type Salesforce's verification code for you when you log in. Only the 6-digit code is ever entered on the Salesforce page; the key itself is never sent anywhere.</td></tr>
-      <tr><td>Your master password</td><td>Never stored. It is used only to unlock the encrypted key, and the unlocked state ends when the browser closes or after the idle time you choose.</td><td>To protect saved passwords</td></tr>
-      <tr><td>Short-lived session state: which tab is logging in, which user a tab was switched to, login results</td><td>Your browser's session storage, cleared when the browser closes</td><td>To show the right org and user on each tab</td></tr>
+      <tr><td>Authenticator keys you choose to save (the key of a one-time password authenticator connected to your Salesforce user)</td><td>Your browser, encrypted exactly like saved passwords</td><td>To type Salesforce's authenticator code for you when you log in. Only the 6-digit code is ever entered on the Salesforce page; the key itself is never sent anywhere.</td></tr>
+      <tr><td>Your master password</td><td>Never stored. It is used only to unlock the encrypted key, and the unlocked state ends when the browser closes or after the idle time you choose.</td><td>To protect saved passwords and authenticator keys</td></tr>
+      <tr><td>A username and password read from Salesforce's login page and not saved yet (see below)</td><td>Your browser's session memory, not encrypted, for at most 10 minutes at each step</td><td>To offer to save the login</td></tr>
+      <tr><td>Short-lived session state: which tab is logging in and how far it got, which user a tab was switched to, what became of a save you confirmed</td><td>Your browser's session storage, cleared when the browser closes</td><td>To log you in, to show the right org and user on each tab, and to tell you whether a login was saved</td></tr>
+      <tr><td>That a saved org's login did not go through, for example a rejected password or authenticator code</td><td>Your browser's extension storage on this device</td><td>To show it next to the org</td></tr>
       <tr><td>The last five users you logged in as in each org: their Salesforce user id, username and name</td><td>Your browser's extension storage on this device</td><td>To offer them again in the Log in as panel</td></tr>
       <tr><td>Display preferences: panel position, login celebration on or off and its messages</td><td>Your browser's extension storage</td><td>To remember your settings</td></tr>
     </tbody>
   </table>
   <p>Nothing is synced to other devices by the extension. Uninstalling the extension deletes all of the above.</p>
 
+  <h2>Logins you make on Salesforce's login page</h2>
+  <p>On <code>login.salesforce.com</code>, <code>test.salesforce.com</code> and addresses ending in <code>.my.salesforce.com</code>, the extension reads the username and password fields when the login form is sent, whether you typed them or your browser filled them in. It uses them to offer to save that login: as a new org, or as the password of an org already on your list. There is no setting to turn this off. Nothing is read in incognito: there the extension only notices that the login form was sent, so that no code is typed in that login.</p>
+  <p>What was read is held in your browser's session memory, not encrypted, also while the extension is locked. It is not sent anywhere. Each of these steps lasts at most 10 minutes:</p>
+  <ul>
+    <li>from sending the login form until the offer appears;</li>
+    <li>while the offer waits for your answer;</li>
+    <li>if you chose to save while the extension was locked, or had no master password yet, until you unlock it or choose one.</li>
+  </ul>
+  <p>It is deleted earlier when, for example, you choose "Not now", it is saved, it turns out to match the password already saved, the tab is closed or shows Salesforce's username and password login page again, Salesforce asks you to change the password, another user turns out to be logged in, you choose "Lock now" or reset the master password, or the browser closes. It is written to disk only if it is saved, and then encrypted like any saved password.</p>
+  <p>The offer appears on the Salesforce page in a frame of the extension's own. It shows the username, never the password.</p>
+
+  <h2>Authenticator codes</h2>
+  <p>For an org with a saved key, in a login you start from the extension where it fills in your password, it types the authenticator code on Salesforce's code page when Salesforce asks for it, once per login. If Salesforce shows another verification method first, it uses Salesforce's own pages to get to that code page: the password page when a passkey is asked before the password, and otherwise the link to the list of methods, where it picks the authenticator app. Where those pages do not lead to the code, you finish by hand. It does not approve or answer any other method. The code of a saved key, and the saved key itself, are shown to you only after you type your master password.</p>
+
   <h2>Salesforce session cookies</h2>
-  <p>The extension reads the Salesforce session cookie of the org open in your current tab. It uses it only to make requests to that same org on your behalf, as described below, and never keeps it in its own storage.</p>
+  <p>The extension reads the Salesforce session cookie of the org open in a tab. It uses it only to make requests to that same org on your behalf, as described below, and never keeps it in its own storage.</p>
   <p>When you choose <em>Log in as → Incognito</em>, the extension copies that org's cookies from your normal browser profile into your browser's own incognito session, so the incognito tab can open as the chosen user. The copy stays inside your browser and ends when that tab logs out, when you go back to your own user, or when you close all incognito windows. While such a tab is open, the extension blocks Salesforce's logout page in that tab only, so logging out there cannot end your own session in your normal tabs; it closes that tab instead.</p>
 
   <h2>Network requests</h2>
   <p>The extension talks only to Salesforce, and only to the org or login page you are working with:</p>
   <ul>
     <li>the Salesforce login page, which it opens and fills when you log in;</li>
-    <li>that org's user-information and query endpoints, to show who you are logged in as and to look up the user you want to log in as;</li>
+    <li>that org's user-information and query endpoints, to show who you are logged in as, to look up the user you want to log in as and, for an offer to save a login, to check who logged in and to suggest the org's name;</li>
     <li>Salesforce's own "log in as" page, when you choose to log in as another user.</li>
   </ul>
   <p>These requests carry the session of the org you are in, and no cookies of any other site. Nothing is sent to the extension's author or to any other server.</p>
@@ -64,10 +80,10 @@
   <p>When you search for a user to log in as, the extension asks your org for matching users' names, usernames, roles and profiles, which your Salesforce permissions already let you see. Search results are shown in the panel and are not stored. When you log in as a user, that user's id, username and name are kept in the list of your last five for that org, on this device only.</p>
 
   <h2>Import and export</h2>
-  <p>Importing an ORGanizer backup, a backup from Salesforce Logins by Synebo, or a Loginforce export reads the file you choose, or the text you paste into the import page, on your device. Exporting writes a file you choose to save, encrypted with an export password you set. The extension never uploads any of these anywhere.</p>
+  <p>Importing an ORGanizer backup, a backup from Salesforce Logins by Synebo, or a Loginforce export reads the file you choose, or the text you paste into the import page, on your device. Exporting writes a file you choose to save, encrypted with an export password you set. An export carries no authenticator keys. The extension never uploads any of these anywhere.</p>
 
   <h2>Clipboard</h2>
-  <p>The extension writes to your clipboard only when you click a copy button: "Copy username", "Copy password", or "Copy list" (the list of logins an import left out). A Synebo backup on your clipboard reaches the import page only when you paste it there.</p>
+  <p>The extension writes to your clipboard only when you click a copy button: "Copy username", "Copy password", "Copy code", "Copy key", or "Copy list" (the list of logins an import left out). A Synebo backup on your clipboard reaches the import page only when you paste it there.</p>
 
   <h2>What the extension never does</h2>
   <ul>
